@@ -1,5 +1,12 @@
 # Changelog
 
+## v5.0.0 (unreleased)
+
+- Moved from zod 3 to zod 4 (`^4.6.7`). Zod 3 has no fixed release for [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), so installing this package no longer pulls it in.
+- `convert()` is unchanged: every recorded input gives the same Avro schema or the same error as v4.1.0.
+- Breaking for code that uses the exported zod schemas (`JSONSchemaSchema`, `JSONSchema4Schema`, `JSONSchema7Schema`, ...) directly: they are now zod 4 schemas, so they cannot be composed with zod 3 schemas, and a failed `parse` throws zod 4's `ZodError`. Issue messages use zod 4 wording (`Expected string, received number` becomes `Invalid input: expected string, received number`), a wrong `type` literal reports `invalid_value` instead of `invalid_literal`, and union issues list their branches in `errors` instead of `unionErrors`.
+- The exported schemas and the type guards now accept `Date`, `Map` and `Set` instances where an object schema is expected, as zod 4 treats them as objects. JSON input cannot contain these.
+
 ## v4.1.0 (21/07/2026)
 
 - Version-specific JSON Schema types (`JSONSchema4`, `JSONSchema6`, `JSONSchema7` and their zod schemas) are re-exported from the package root.

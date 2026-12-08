@@ -1,6 +1,6 @@
 {
   "name": "@deepcrawl/jsonschema-avro",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "description": "Convert JSON-schema into avro schema",
   "main": "dist/index.cjs",
   "scripts": {
@@ -12,6 +12,7 @@
     "test:unit": "TS_NODE_TRANSPILE_ONLY=1 mocha -r ts-node/register  src/*.test.ts src/**/*.test.ts",
     "test:integration": "TS_NODE_TRANSPILE_ONLY=1 mocha -r ts-node/register test/integration/**/*.test.ts",
     "test": "npm run test:unit && npm run test:integration",
+    "parity:record": "TS_NODE_TRANSPILE_ONLY=1 node -r ts-node/register test/integration/parity/record.ts",
     "format": "prettier --write .",
     "coverage": "nyc npm run test",
     "coverage:html": "npm run coverage; open coverage/index.html",
@@ -63,7 +64,7 @@
   },
   "dependencies": {
     "@json-schema-tools/dereferencer": "^1.6.3",
-    "zod": "^3.23.8"
+    "zod": "^4.6.7"
   },
   "publishConfig": {
     "access": "public",
