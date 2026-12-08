@@ -3,6 +3,7 @@
  */
 
 import { z } from 'zod'
+import { JSONSchemaNumberSchema } from './number'
 
 export const JSONSchema4TypeNameSchema = z.union([
   z.literal('string'),
@@ -26,7 +27,7 @@ export const JSONSchema4VersionSchema = z.string()
 
 export const JSONSchema4TypeSchema = z.union([
   z.string(),
-  z.number(),
+  JSONSchemaNumberSchema,
   z.boolean(),
   JSONSchema4ObjectSchema,
   JSONSchema4ArraySchema,
@@ -40,19 +41,19 @@ export const JSONSchema4BaseSchema = z.object({
   title: z.string().optional(),
   description: z.string().optional(),
   default: JSONSchema4TypeSchema.optional(),
-  multipleOf: z.number().optional(),
-  maximum: z.number().optional(),
+  multipleOf: JSONSchemaNumberSchema.optional(),
+  maximum: JSONSchemaNumberSchema.optional(),
   exclusiveMaximum: z.boolean().optional(),
-  minimum: z.number().optional(),
+  minimum: JSONSchemaNumberSchema.optional(),
   exclusiveMinimum: z.boolean().optional(),
-  maxLength: z.number().optional(),
-  minLength: z.number().optional(),
+  maxLength: JSONSchemaNumberSchema.optional(),
+  minLength: JSONSchemaNumberSchema.optional(),
   pattern: z.string().optional(),
-  maxItems: z.number().optional(),
-  minItems: z.number().optional(),
+  maxItems: JSONSchemaNumberSchema.optional(),
+  minItems: JSONSchemaNumberSchema.optional(),
   uniqueItems: z.boolean().optional(),
-  maxProperties: z.number().optional(),
-  minProperties: z.number().optional(),
+  maxProperties: JSONSchemaNumberSchema.optional(),
+  minProperties: JSONSchemaNumberSchema.optional(),
   required: z.union([z.boolean(), z.string().array()]).optional(),
   enum: JSONSchema4TypeSchema.array().optional(),
   type: z
