@@ -1,6 +1,6 @@
 # Changelog
 
-## v5.0.0 (unreleased)
+## v5.0.0 (18/12/2026)
 
 - Moved from zod 3 to zod 4 (`^4.6.7`). Zod 3 has no fixed release for [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5), so installing this package no longer pulls it in.
 - `convert()` is unchanged: every recorded input gives the same Avro schema or the same error as v4.1.0.
